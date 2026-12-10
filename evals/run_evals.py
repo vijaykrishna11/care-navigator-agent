@@ -24,6 +24,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "evals"))
 
+from metrics import (
+    MetricResult,
+    citation_groundedness,
+    false_refusal_rate,
+    mean_reciprocal_rank,
+    percentile,
+    refusal_accuracy,
+    top_k_accuracy,
+)
+
 from care_navigator.agent.loop import CareNavigator
 from care_navigator.agent.understand import QueryUnderstander
 from care_navigator.baseline.tfidf_router import TfidfRouter
@@ -35,15 +45,6 @@ from care_navigator.obs.trace import CollectingSink, Trace
 from care_navigator.retrieval.embeddings import build_embedder
 from care_navigator.retrieval.router import SpecialtyRouter
 from care_navigator.schemas import AgeBand
-from metrics import (
-    MetricResult,
-    citation_groundedness,
-    false_refusal_rate,
-    mean_reciprocal_rank,
-    percentile,
-    refusal_accuracy,
-    top_k_accuracy,
-)
 
 GOLDEN = ROOT / "evals" / "golden"
 

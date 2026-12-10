@@ -25,6 +25,13 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["E501"]
 
+# Stated explicitly rather than inferred. Without this, whether `care_navigator`
+# counts as first-party depends on ruff's src detection, which decides whether it
+# sorts before or after `metrics` -- a difference that is invisible locally and
+# only shows up as an I001 failure in CI.
+[tool.ruff.lint.isort]
+known-first-party = ["care_navigator"]
+
 [tool.ruff.lint.per-file-ignores]
 "evals/run_evals.py" = ["E402"]
 "tests/*" = ["E402"]
