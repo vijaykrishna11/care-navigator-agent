@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check src/ evals/ tests/ scripts/
+
+      - name: Unit tests
+        run: pytest tests/ -q
+
+      # The evaluation suite is a build gate, not a report. It runs on the
+      # offline cascade with no API key, so every pull request is scored
+      # deterministically and at zero cost. If a metric drops below the
+      # threshold in evals/run_evals.py, this step exits non-zero and the
+      # build fails.
+      - name: Evaluation gates
+        run: |
+          python scripts/seed_db.py
+          python evals/run_evals.py --json evals/results.json
+
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results.json
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t care-navigator-agent:ci .

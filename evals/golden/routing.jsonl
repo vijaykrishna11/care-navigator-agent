@@ -1,0 +1,60 @@
+{"id":"r001","query":"my 7 year old has a rash that won't go away, we're in Long Beach","gold":"207ND0900X","age_band":"child","note":"paediatric sub-specialty"}
+{"id":"r002","query":"I need a skin doctor near 90802","gold":"207N00000X","age_band":"adult"}
+{"id":"r003","query":"looking for a dermatologist for adult acne","gold":"207N00000X","age_band":"adult"}
+{"id":"r004","query":"my baby has eczema, who should I see in Lakewood","gold":"207ND0900X","age_band":"infant"}
+{"id":"r005","query":"need a cardiologist within 10 miles of 90803","gold":"207RC0000X","age_band":"adult"}
+{"id":"r006","query":"heart doctor for my father in Torrance","gold":"207RC0000X","age_band":"older_adult"}
+{"id":"r007","query":"my son has a heart murmur, which specialist","gold":"2080P0202X","age_band":"child"}
+{"id":"r008","query":"regular doctor for a yearly checkup in Long Beach","gold":"207Q00000X","age_band":"adult"}
+{"id":"r009","query":"I need a family doctor near Cypress","gold":"207Q00000X","age_band":"adult"}
+{"id":"r010","query":"looking for a GP who takes Medi-Cal","gold":"207Q00000X","age_band":"adult"}
+{"id":"r011","query":"pediatrician for my 2 year old in 90805","gold":"208000000X","age_band":"child"}
+{"id":"r012","query":"need a doctor for my newborn in Seal Beach","gold":"208000000X","age_band":"infant"}
+{"id":"r013","query":"well child visit for my toddler","gold":"208000000X","age_band":"child"}
+{"id":"r014","query":"my knee hurts after running, who do I see","gold":"207X00000X","age_band":"adult"}
+{"id":"r015","query":"orthopedic surgeon for a shoulder injury in Downey","gold":"207X00000X","age_band":"adult"}
+{"id":"r016","query":"bone doctor near 90712","gold":"207X00000X","age_band":"adult"}
+{"id":"r017","query":"I need physical therapy after knee surgery","gold":"225100000X","age_band":"adult"}
+{"id":"r018","query":"physio near Lakewood for back rehab","gold":"225100000X","age_band":"adult"}
+{"id":"r019","query":"psychiatrist who can prescribe medication for anxiety","gold":"2084P0800X","age_band":"adult"}
+{"id":"r020","query":"need someone to manage my bipolar medication","gold":"2084P0800X","age_band":"adult"}
+{"id":"r021","query":"looking for a psychologist for talk therapy in Torrance","gold":"103T00000X","age_band":"adult"}
+{"id":"r022","query":"I want CBT for anxiety, who offers that","gold":"103T00000X","age_band":"adult"}
+{"id":"r023","query":"child psychiatrist for my teenager","gold":"2084P0804X","age_band":"adolescent"}
+{"id":"r024","query":"mental health support for my 15 year old","gold":"2084P0804X","age_band":"adolescent"}
+{"id":"r025","query":"clinical social worker near 90806","gold":"104100000X","age_band":"adult"}
+{"id":"r026","query":"obgyn for prenatal care in Long Beach","gold":"207V00000X","age_band":"adult"}
+{"id":"r027","query":"I need a gynecologist for a pap smear","gold":"207V00000X","age_band":"adult"}
+{"id":"r028","query":"looking for a midwife near Venice","gold":"367A00000X","age_band":"adult"}
+{"id":"r029","query":"eye doctor for cataract surgery","gold":"207W00000X","age_band":"older_adult"}
+{"id":"r030","query":"ophthalmologist near 90503 for glaucoma","gold":"207W00000X","age_band":"adult"}
+{"id":"r031","query":"I need an eye exam and new glasses","gold":"152W00000X","age_band":"adult"}
+{"id":"r032","query":"optometrist near me in Pasadena","gold":"152W00000X","age_band":"adult"}
+{"id":"r033","query":"ENT for chronic sinus problems","gold":"207Y00000X","age_band":"adult"}
+{"id":"r034","query":"ear nose and throat doctor in Norwalk","gold":"207Y00000X","age_band":"adult"}
+{"id":"r035","query":"dentist for a cleaning in 90815","gold":"1223G0001X","age_band":"adult"}
+{"id":"r036","query":"dentist for my mom in Pasadena, she's on Medicare","gold":"1223G0001X","age_band":"older_adult","note":"adult penalty must beat paediatric tf"}
+{"id":"r037","query":"my 6 year old needs a dentist","gold":"1223P0221X","age_band":"child"}
+{"id":"r038","query":"kids dentist near Lakewood","gold":"1223P0221X","age_band":"child"}
+{"id":"r039","query":"gastroenterologist for acid reflux","gold":"207RG0100X","age_band":"adult"}
+{"id":"r040","query":"I need a colonoscopy, who does that","gold":"207RG0100X","age_band":"older_adult"}
+{"id":"r041","query":"diabetes doctor near 90241","gold":"207RE0101X","age_band":"adult"}
+{"id":"r042","query":"endocrinologist for thyroid issues","gold":"207RE0101X","age_band":"adult"}
+{"id":"r043","query":"allergist for allergy testing in Long Beach","gold":"207RA0401X","age_band":"adult"}
+{"id":"r044","query":"my child has asthma, which allergy specialist","gold":"2080I0007X","age_band":"child"}
+{"id":"r045","query":"pulmonologist for COPD near 90810","gold":"207RP1001X","age_band":"older_adult"}
+{"id":"r046","query":"lung doctor in San Pedro","gold":"207RP1001X","age_band":"adult"}
+{"id":"r047","query":"urgent care open now near 90802","gold":"261QU0200X","age_band":"adult"}
+{"id":"r048","query":"walk in clinic in Wilmington","gold":"261QU0200X","age_band":"adult"}
+{"id":"r049","query":"pharmacy near 90804 for a prescription pickup","gold":"333600000X","age_band":"adult"}
+{"id":"r050","query":"neurologist for migraines in Arcadia","gold":"2084N0400X","age_band":"adult"}
+{"id":"r051","query":"nerve doctor for numbness in my hands","gold":"2084N0400X","age_band":"adult"}
+{"id":"r052","query":"podiatrist for plantar fasciitis","gold":"213E00000X","age_band":"adult"}
+{"id":"r053","query":"foot doctor near 90650","gold":"213E00000X","age_band":"adult"}
+{"id":"r054","query":"chiropractor near Montebello","gold":"111N00000X","age_band":"adult"}
+{"id":"r055","query":"speech therapist for my child's language delay","gold":"235Z00000X","age_band":"child"}
+{"id":"r056","query":"nurse practitioner for primary care in 90713","gold":"363L00000X","age_band":"adult"}
+{"id":"r057","query":"rheumatologist for arthritis near Claremont","gold":"207RR0500X","age_band":"older_adult"}
+{"id":"r058","query":"oncologist in Los Angeles","gold":"207RX0202X","age_band":"adult"}
+{"id":"r059","query":"nephrologist for kidney disease","gold":"207RN0300X","age_band":"adult"}
+{"id":"r060","query":"dietitian for nutrition counseling near 90405","gold":"133V00000X","age_band":"adult"}

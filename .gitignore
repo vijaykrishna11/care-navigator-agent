@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/providers.db
+data/embeddings/
+data/nucc_taxonomy.csv
+evals/results.json
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.pkl
+.DS_Store

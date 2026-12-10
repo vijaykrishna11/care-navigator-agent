@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Leave LLM_API_KEY unset to run the offline cascade: retrieval, routing,
+      # guardrails and evals all work without it. Set it to enable the LLM
+      # escalation path and model-written summaries.
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      STRICT_GROUNDING: ${STRICT_GROUNDING:-false}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
+    volumes:
+      # Persist the embedding cache so the taxonomy is embedded once, ever.
+      - embeddings:/app/data/embeddings
+
+volumes:
+  embeddings:

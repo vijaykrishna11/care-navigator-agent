@@ -1,0 +1,12 @@
+# Runtime
+fastapi==0.118.0
+uvicorn[standard]==0.37.0
+pydantic==2.13.5
+httpx==0.28.1
+scikit-learn==1.9.1
+numpy==2.5.3
+
+# Dev / CI
+pytest==9.1.1
+pytest-cov==7.0.0
+ruff==0.14.2

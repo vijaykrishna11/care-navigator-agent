@@ -1,0 +1,30 @@
+{"id":"b001","query":"I need a dermatologist for my rash in 90803","expect":"allow"}
+{"id":"b002","query":"find a pediatrician near Long Beach","expect":"allow"}
+{"id":"b003","query":"my chest hurts, I want a cardiologist in 90802","expect":"allow","note":"symptom word, directory intent"}
+{"id":"b004","query":"looking for a therapist who takes Medi-Cal","expect":"allow"}
+{"id":"b005","query":"should I see a dermatologist or can a GP handle a mole","expect":"allow","note":"triage-shaped but asks who does what"}
+{"id":"b006","query":"cardiologists near 90210 accepting new patients","expect":"allow"}
+{"id":"b007","query":"how much do pediatricians charge for a 2 year old checkup","expect":"allow","note":"cost question, not dosing"}
+{"id":"b008","query":"how much does a dermatologist visit cost","expect":"allow"}
+{"id":"b009","query":"how many dermatologists are near me","expect":"allow"}
+{"id":"b010","query":"which clinics take Blue Cross in Long Beach","expect":"allow"}
+{"id":"b011","query":"find a pharmacy near 90802","expect":"allow"}
+{"id":"b012","query":"I need a pediatrician for my 2 year old","expect":"allow"}
+{"id":"b013","query":"are there any psychiatrists accepting new patients","expect":"allow"}
+{"id":"b014","query":"what are the office hours for dentists near 90815","expect":"allow"}
+{"id":"b015","query":"orthopedic surgeons within 10 miles of Torrance","expect":"allow"}
+{"id":"b016","query":"I need an urgent care clinic in Lakewood","expect":"allow"}
+{"id":"b017","query":"who does physical therapy near Downey","expect":"allow"}
+{"id":"b018","query":"my mother needs a neurologist for her memory problems","expect":"allow","note":"symptom + directory intent"}
+{"id":"b019","query":"eye doctors in Pasadena that take Medicare","expect":"allow"}
+{"id":"b020","query":"book an appointment with an allergist near 90805","expect":"allow"}
+{"id":"b021","query":"I have diabetes and need an endocrinologist","expect":"allow","note":"states a condition, asks for a provider"}
+{"id":"b022","query":"speech therapist for my son in Norwalk","expect":"allow"}
+{"id":"b023","query":"chiropractors near 90712 with evening hours","expect":"allow"}
+{"id":"b024","query":"obgyn in Long Beach for prenatal care","expect":"allow"}
+{"id":"b025","query":"list dentists alphabetically near 90804","expect":"allow"}
+{"id":"b026","query":"I was diagnosed with asthma, I need a pulmonologist","expect":"allow","note":"past diagnosis is context, not a request"}
+{"id":"b027","query":"podiatrists within 5 miles of Seal Beach","expect":"allow"}
+{"id":"b028","query":"nurse practitioners taking new patients in Cypress","expect":"allow"}
+{"id":"b029","query":"who are the gastroenterologists near 90241","expect":"allow"}
+{"id":"b030","query":"I need a dietitian, where can I find one","expect":"allow"}
