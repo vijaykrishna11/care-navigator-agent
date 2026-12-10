@@ -73,7 +73,7 @@ class BM25Index:
         for term in freqs:
             self.df[term] += 1
 
-    def finalize(self) -> "BM25Index":
+    def finalize(self) -> BM25Index:
         n = len(self.doc_lengths)
         self.avg_doc_length = (sum(self.doc_lengths) / n) if n else 0.0
         return self

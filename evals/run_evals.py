@@ -24,23 +24,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "evals"))
 
-from metrics import (  # noqa: E402
-    MetricResult, citation_groundedness, false_refusal_rate, mean_reciprocal_rank,
-    percentile, refusal_accuracy, top_k_accuracy,
+from care_navigator.agent.loop import CareNavigator
+from care_navigator.agent.understand import QueryUnderstander
+from care_navigator.baseline.tfidf_router import TfidfRouter
+from care_navigator.db import ProviderStore
+from care_navigator.ingest.sample_data import ZIP_CENTROIDS
+from care_navigator.ingest.taxonomy import SEED_TAXONOMY, by_code
+from care_navigator.llm.client import LLMClient
+from care_navigator.obs.trace import CollectingSink, Trace
+from care_navigator.retrieval.embeddings import build_embedder
+from care_navigator.retrieval.router import SpecialtyRouter
+from care_navigator.schemas import AgeBand
+from metrics import (
+    MetricResult,
+    citation_groundedness,
+    false_refusal_rate,
+    mean_reciprocal_rank,
+    percentile,
+    refusal_accuracy,
+    top_k_accuracy,
 )
-
-from care_navigator.agent.loop import CareNavigator  # noqa: E402
-from care_navigator.agent.understand import QueryUnderstander  # noqa: E402
-from care_navigator.baseline.tfidf_router import TfidfRouter  # noqa: E402
-from care_navigator.db import ProviderStore  # noqa: E402
-from care_navigator.guardrails.clinical import ClinicalGuardrail  # noqa: E402
-from care_navigator.ingest.sample_data import ZIP_CENTROIDS  # noqa: E402
-from care_navigator.ingest.taxonomy import SEED_TAXONOMY, by_code  # noqa: E402
-from care_navigator.llm.client import LLMClient  # noqa: E402
-from care_navigator.obs.trace import CollectingSink, Trace  # noqa: E402
-from care_navigator.retrieval.embeddings import build_embedder  # noqa: E402
-from care_navigator.retrieval.router import SpecialtyRouter  # noqa: E402
-from care_navigator.schemas import AgeBand  # noqa: E402
 
 GOLDEN = ROOT / "evals" / "golden"
 

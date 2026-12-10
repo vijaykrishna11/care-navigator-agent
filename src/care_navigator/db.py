@@ -17,7 +17,7 @@ import math
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
+from collections.abc import Iterator
 
 from .schemas import PracticeLocation, Provider, ProviderHit
 
@@ -231,7 +231,7 @@ class ProviderStore:
             primary_taxonomy=row["primary_taxonomy"],
             primary_taxonomy_display=row["primary_taxonomy_display"],
             imported_at=row["imported_at"],
-            locations=[_loc(l) for l in locs],
+            locations=[_loc(row) for row in locs],
         )
 
     def count(self) -> int:

@@ -32,7 +32,7 @@ class TfidfRouter:
         self.pipeline = None
         self.classes_: list[str] = []
 
-    def fit(self, entries: list[TaxonomyEntry]) -> "TfidfRouter":
+    def fit(self, entries: list[TaxonomyEntry]) -> TfidfRouter:
         """Train on the taxonomy itself: each alias and label is a labelled example.
 
         This is weak supervision -- we have no labelled user queries at training
@@ -73,7 +73,7 @@ class TfidfRouter:
             raise RuntimeError("TfidfRouter.fit must be called before predict")
 
         probabilities = self.pipeline.predict_proba([text.lower()])[0]
-        ranked = sorted(zip(self.classes_, probabilities), key=lambda p: -p[1])[:top_k]
+        ranked = sorted(zip(self.classes_, probabilities, strict=True), key=lambda p: -p[1])[:top_k]
 
         matches = [
             TaxonomyMatch(
@@ -95,7 +95,7 @@ class TfidfRouter:
             pickle.dump({"pipeline": self.pipeline, "classes": self.classes_}, fh)
 
     @classmethod
-    def load(cls, path: str | Path) -> "TfidfRouter":
+    def load(cls, path: str | Path) -> TfidfRouter:
         router = cls()
         with Path(path).open("rb") as fh:
             blob = pickle.load(fh)

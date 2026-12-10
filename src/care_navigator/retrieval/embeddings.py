@@ -21,7 +21,8 @@ import math
 import os
 import re
 from pathlib import Path
-from typing import Protocol, Sequence
+from collections.abc import Sequence
+from typing import Protocol
 
 DEFAULT_DIM = 256
 _WORD = re.compile(r"[a-z0-9]+")
@@ -157,11 +158,11 @@ class CachedEmbedder:
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         keys = [self._key(t) for t in texts]
-        missing = [(i, t) for i, (t, k) in enumerate(zip(texts, keys)) if k not in self._cache]
+        missing = [(i, t) for i, (t, k) in enumerate(zip(texts, keys, strict=True)) if k not in self._cache]
 
         if missing:
             fresh = self.inner.embed([t for _, t in missing])
-            for (i, _), vector in zip(missing, fresh):
+            for (i, _), vector in zip(missing, fresh, strict=True):
                 self._cache[keys[i]] = vector
             self._flush()
 
@@ -189,7 +190,7 @@ def l2_normalize(vector: Sequence[float]) -> list[float]:
 
 def cosine(a: Sequence[float], b: Sequence[float]) -> float:
     """Dot product. Both arguments are expected pre-normalised by l2_normalize."""
-    return sum(x * y for x, y in zip(a, b))
+    return sum(x * y for x, y in zip(a, b, strict=True))
 
 
 class DenseIndex:
@@ -206,7 +207,7 @@ class DenseIndex:
         self.doc_ids: list[str] = []
         self.vectors: list[list[float]] = []
 
-    def build(self, documents: dict[str, str]) -> "DenseIndex":
+    def build(self, documents: dict[str, str]) -> DenseIndex:
         self.doc_ids = list(documents.keys())
         self.vectors = self.embedder.embed([documents[d] for d in self.doc_ids])
         return self
@@ -215,7 +216,7 @@ class DenseIndex:
         if not self.doc_ids:
             return []
         q = self.embedder.embed([query])[0]
-        scored = [(doc_id, cosine(q, vec)) for doc_id, vec in zip(self.doc_ids, self.vectors)]
+        scored = [(doc_id, cosine(q, vec)) for doc_id, vec in zip(self.doc_ids, self.vectors, strict=True)]
         scored.sort(key=lambda pair: (-pair[1], pair[0]))
         return scored[:top_k]
 
@@ -235,9 +236,9 @@ def build_embedder(
     model = model or os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
     base_url = base_url or os.getenv("EMBEDDING_BASE_URL", "https://api.openai.com/v1")
 
-    inner: Embedder
-    if api_key:
-        inner = APIEmbedder(model=model, api_key=api_key, base_url=base_url)
-    else:
-        inner = HashingEmbedder()
+    inner: Embedder = (
+        APIEmbedder(model=model, api_key=api_key, base_url=base_url)
+        if api_key
+        else HashingEmbedder()
+    )
     return CachedEmbedder(inner, cache_dir=cache_dir)

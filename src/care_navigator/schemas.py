@@ -102,7 +102,7 @@ class Location(BaseModel):
         return v.strip().upper() if v else None
 
     @model_validator(mode="after")
-    def _at_least_one_resolvable(self) -> "Location":
+    def _at_least_one_resolvable(self) -> Location:
         if not (self.zip_code or self.city):
             raise ValueError("a location needs at least a ZIP code or a city")
         return self
@@ -229,7 +229,7 @@ class AgentAnswer(BaseModel):
     )
 
     @model_validator(mode="after")
-    def _refusal_has_reason(self) -> "AgentAnswer":
+    def _refusal_has_reason(self) -> AgentAnswer:
         if self.refused and self.refusal_reason is None:
             raise ValueError("a refusal must carry a reason")
         if self.escalated and self.refusal_reason is not RefusalReason.EMERGENCY:

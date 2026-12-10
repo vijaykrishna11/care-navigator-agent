@@ -7,7 +7,13 @@ from pydantic import ValidationError
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from care_navigator.schemas import (
-    AgeBand, AgentAnswer, AnswerSegment, CareQuery, Location, RefusalReason, TaxonomyMatch,
+    AgeBand,
+    AgentAnswer,
+    AnswerSegment,
+    CareQuery,
+    Location,
+    RefusalReason,
+    TaxonomyMatch,
 )
 
 

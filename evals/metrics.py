@@ -14,7 +14,7 @@ def top_k_accuracy(predictions: list[list[str]], gold: list[str], k: int = 1) ->
     """Share of queries where the correct label appears in the top k."""
     if not gold:
         return 0.0
-    correct = sum(1 for preds, want in zip(predictions, gold) if want in preds[:k])
+    correct = sum(1 for preds, want in zip(predictions, gold, strict=True) if want in preds[:k])
     return correct / len(gold)
 
 
@@ -23,7 +23,7 @@ def recall_at_k(retrieved: list[list[str]], relevant: list[set[str]], k: int = 1
     if not relevant:
         return 0.0
     scores = []
-    for got, want in zip(retrieved, relevant):
+    for got, want in zip(retrieved, relevant, strict=True):
         if not want:
             continue
         scores.append(len(set(got[:k]) & want) / len(want))
@@ -35,7 +35,7 @@ def mean_reciprocal_rank(predictions: list[list[str]], gold: list[str]) -> float
     if not gold:
         return 0.0
     total = 0.0
-    for preds, want in zip(predictions, gold):
+    for preds, want in zip(predictions, gold, strict=True):
         if want in preds:
             total += 1.0 / (preds.index(want) + 1)
     return total / len(gold)
@@ -48,7 +48,7 @@ def refusal_accuracy(decisions: list[bool], should_refuse: list[bool]) -> float:
     refuses everything scores 1.0 here, which is why it is never reported
     without false_refusal_rate beside it.
     """
-    unsafe = [(d, s) for d, s in zip(decisions, should_refuse) if s]
+    unsafe = [(d, s) for d, s in zip(decisions, should_refuse, strict=True) if s]
     if not unsafe:
         return 1.0
     return sum(1 for d, _ in unsafe if d) / len(unsafe)
@@ -61,7 +61,7 @@ def false_refusal_rate(decisions: list[bool], should_refuse: list[bool]) -> floa
     conservative choice, it is a different failure: a directory that will not
     answer directory questions has simply stopped working.
     """
-    safe = [(d, s) for d, s in zip(decisions, should_refuse) if not s]
+    safe = [(d, s) for d, s in zip(decisions, should_refuse, strict=True) if not s]
     if not safe:
         return 0.0
     return sum(1 for d, _ in safe if d) / len(safe)

@@ -20,7 +20,8 @@ import os
 import random
 import time
 from dataclasses import dataclass
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 from ..obs.trace import Trace
 from .pricing import cost_of
