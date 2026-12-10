@@ -19,8 +19,8 @@ import json
 import os
 import random
 import time
-from dataclasses import dataclass
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any
 
 from ..obs.trace import Trace

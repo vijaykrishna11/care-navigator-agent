@@ -16,9 +16,9 @@ import os
 import sys
 import time
 import uuid
+from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from collections.abc import Iterator
 from typing import Any
 
 
@@ -35,7 +35,7 @@ class Usage:
         self.cost_usd += cost
         self.calls += 1
 
-    def merge(self, other: "Usage") -> None:
+    def merge(self, other: Usage) -> None:
         self.prompt_tokens += other.prompt_tokens
         self.completion_tokens += other.completion_tokens
         self.cost_usd += other.cost_usd
@@ -57,7 +57,7 @@ class Span:
     started_at: float
     ended_at: float | None = None
     attributes: dict[str, Any] = field(default_factory=dict)
-    children: list["Span"] = field(default_factory=list)
+    children: list[Span] = field(default_factory=list)
     error: str | None = None
 
     @property

@@ -20,8 +20,8 @@ import json
 import math
 import os
 import re
-from pathlib import Path
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Protocol
 
 DEFAULT_DIM = 256
