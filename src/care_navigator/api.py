@@ -10,10 +10,11 @@ from __future__ import annotations
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from .agent.loop import CareNavigator
@@ -28,6 +29,8 @@ from .llm.client import LLMClient
 from .obs.trace import Trace
 from .retrieval.embeddings import build_embedder
 from .retrieval.router import SpecialtyRouter
+
+STATIC = Path(__file__).resolve().parent / "static"
 
 state: dict[str, Any] = {}
 
@@ -112,6 +115,11 @@ class AskResponse(BaseModel):
     specialty: str | None = None
     specialty_code: str | None = None
     routing_confidence: float | None = None
+    # What the system understood the place to be. Without this a client has to
+    # infer the search area from the results themselves, which is wrong the
+    # moment a result sits in a neighbouring city.
+    location: str | None = None
+    radius_miles: int | None = None
     results: list[dict[str, Any]] = []
     citations: list[dict[str, str]] = []
     widened_to_miles: int | None = None
@@ -120,12 +128,27 @@ class AskResponse(BaseModel):
     trace: dict[str, Any] | None = None
 
 
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    """The search page.
+
+    Served from disk rather than templated: the page is static and talks to
+    /ask over fetch, so there is no server-side rendering to keep in step with
+    the API. /docs remains the developer surface.
+    """
+    return FileResponse(STATIC / "index.html", media_type="text/html")
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     store: ProviderStore = state["store"]
+    providers = store.count()
+    # An unseeded database is the likeliest reason a fresh clone starts cleanly
+    # and then answers nothing, so /health reports it rather than saying ok.
     return {
-        "status": "ok",
-        "providers": store.count(),
+        "status": "ok" if providers else "degraded",
+        "warning": None if providers else "provider database is empty - run scripts/seed_db.py",
+        "providers": providers,
         "taxonomy_entries": len(state["entries"]),
         "embedder": state["embedder"].name,
         "llm": state["llm"].model if state["llm"].available else None,
@@ -152,6 +175,8 @@ def ask(request: AskRequest) -> AskResponse:
         specialty=answer.query.specialties[0].display if answer.query and answer.query.specialties else None,
         specialty_code=answer.query.specialties[0].code if answer.query and answer.query.specialties else None,
         routing_confidence=result.trace_record.get("routing_confidence"),
+        location=answer.query.location.raw if answer.query and answer.query.location else None,
+        radius_miles=answer.query.radius_miles if answer.query else None,
         results=[
             {
                 "npi": hit.provider.npi,

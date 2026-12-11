@@ -119,6 +119,31 @@ _SPREAD: list[tuple[str, str, int]] = [
     ("111N00000X", "Chiropractor", 4),
     ("235Z00000X", "Speech-Language Pathologist", 3),
     ("363L00000X", "Nurse Practitioner", 6),
+    # Every taxonomy code in the seed set gets at least one provider. Without
+    # this, a perfectly-routed query for a rheumatologist came back "no providers
+    # found", which reads as a statement about the real world rather than what it
+    # actually is: a gap in fixture data.
+    ("207RR0500X", "Internal Medicine - Rheumatology", 3),
+    ("207RX0202X", "Internal Medicine - Medical Oncology", 3),
+    ("207RN0300X", "Internal Medicine - Nephrology", 3),
+    ("207RI0200X", "Internal Medicine - Infectious Disease", 2),
+    ("2080I0007X", "Pediatrics - Pediatric Allergy/Immunology", 2),
+    ("133V00000X", "Registered Dietitian", 3),
+    ("225X00000X", "Occupational Therapist", 3),
+    ("2251X0800X", "Physical Therapist - Pediatrics", 2),
+    ("208100000X", "Physical Medicine & Rehabilitation", 3),
+    ("367A00000X", "Advanced Practice Midwife", 2),
+    ("363A00000X", "Physician Assistant", 4),
+    ("208600000X", "Surgery", 4),
+    ("208D00000X", "General Practice", 4),
+    ("207P00000X", "Emergency Medicine", 2),
+    ("207L00000X", "Anesthesiology", 2),
+    ("367500000X", "Nurse Anesthetist, Certified Registered", 2),
+    ("2085R0202X", "Radiology - Diagnostic Radiology", 3),
+    ("207U00000X", "Nuclear Medicine", 1),
+    ("2083P0901X", "Preventive Medicine - Public Health & General Preventive Medicine", 2),
+    ("251E00000X", "Home Health", 2),
+    ("251G00000X", "Hospice Care, Community Based", 2),
 ]
 
 

@@ -104,6 +104,20 @@ def test_one_hit_per_provider_even_with_several_offices(navigator):
     assert len(npis) == len(set(npis))
 
 
+def test_empty_database_says_so_instead_of_claiming_no_coverage(tmp_path):
+    """An unseeded database must not be reported as a directory coverage gap."""
+    from care_navigator.agent.loop import CareNavigator as _Nav
+
+    empty = ProviderStore(tmp_path / "empty.db")
+    empty.upsert_zip_centroids(ZIP_CENTROIDS)  # location resolves, but no providers
+    router = SpecialtyRouter(list(SEED_TAXONOMY), embedder=HashingEmbedder())
+    nav = _Nav(empty, QueryUnderstander(router, known_cities={c for _, c, _, _, _ in ZIP_CENTROIDS}))
+
+    text = nav.handle("I need a dermatologist in Long Beach").answer.plain_text()
+    assert "database is empty" in text
+    assert "seed_db" in text
+
+
 def test_trace_records_every_stage(navigator):
     sink = CollectingSink()
     navigator.handle("I need a dermatologist in Long Beach", trace=Trace(sink=sink))

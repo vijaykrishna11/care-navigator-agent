@@ -20,7 +20,7 @@ All numbers from `python evals/run_evals.py` against 120 labelled queries. The s
 | Citation groundedness | **1.000** | = 1.00 |
 | Latency p95 | **2.3 ms** | ≤ 750 ms |
 
-89 unit tests. Zero cost per query on the default offline path.
+90 unit tests. Zero cost per query on the default offline path.
 
 ### The result I did not expect
 
@@ -74,13 +74,19 @@ Every stage is traced to a single JSON line with timings, token counts and cost.
 
 It runs with **no API key and no network**. The offline path uses a hashed-n-gram embedder and template summaries, so retrieval, routing, guardrails and the entire eval suite work out of the box.
 
+The `seed_db.py` step is not optional — without it the database is empty and every
+search returns nothing. `/health` reports `"status": "degraded"` when that happens.
+
 ```bash
 pip install -r requirements.txt
-python scripts/seed_db.py        # 172 synthetic providers, 34 LA County ZIPs
-make test                        # 89 tests
+python scripts/seed_db.py        # 226 synthetic providers, 34 LA County ZIPs
+make test                        # 90 tests
 make evals                       # the gated suite
-make run                         # http://localhost:8000/docs
+make run                         # http://localhost:8000
 ```
+
+Then open **http://localhost:8000** and type a sentence. `/docs` is the generated
+API reference if you would rather call the endpoints directly.
 
 ```bash
 curl -s localhost:8000/ask -H 'content-type: application/json' \
@@ -97,9 +103,25 @@ docker compose up --build
 
 ---
 
+## The page
+
+A single static page at `/`, served by the same app — no build step, no bundler,
+no framework. It exists because the JSON API is unusable as a demonstration: you
+cannot hand someone a Swagger form and expect them to see what the system does.
+
+One idea carries the design. What you type is set in a serif, large, because it
+is a person speaking. What comes back is small, ruled and sans, because it is a
+record being read out. Refusals return to the serif — a refusal is the system
+talking to you, not reading from a file. Results are ruled rows rather than
+cards, because this is a directory listing and not a product grid.
+
+The page also shows what the system *understood*: the specialty it routed to, how
+confident it was, and the place and radius it searched. That is normally hidden,
+and hiding it is how a search box becomes unaccountable.
+
 ## The data
 
-**The bundled provider records are synthetic and every one of them is invented.** Fixture NPIs all begin with `9`, which the NPI enumeration system never issues, so a fixture record cannot collide with or be mistaken for a real clinician. `/health` and every API response carry a `synthetic_data` flag.
+**The bundled provider records are synthetic and every one of them is invented.** The fixture corpus carries at least one provider for every specialty in the seed taxonomy, so a correctly-routed query never fails for lack of fixture data. Fixture NPIs all begin with `9`, which the NPI enumeration system never issues, so a fixture record cannot collide with or be mistaken for a real clinician. `/health` and every API response carry a `synthetic_data` flag.
 
 The NUCC taxonomy seed set is real: 51 curated entries with hand-written lay aliases (`"skin doctor"` → Dermatology). `scripts/download_data.py` fetches the full ~870-entry code set, and `scripts/download_data.py --nppes-notes` explains how to get real provider data without downloading an 8 GB file.
 

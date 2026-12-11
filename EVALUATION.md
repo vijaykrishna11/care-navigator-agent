@@ -88,10 +88,13 @@ that, so the pairing cannot be quietly dropped.
 | Metric | Value | Gate |
 |---|---|---|
 | citation groundedness | 1.000 | = 1.00 |
-| latency p50 | 1.4 ms | — |
-| latency p95 | 2.3 ms | ≤ 750 ms |
+| latency p50 | 1.5 ms | — |
+| latency p95 | 1.8 ms | ≤ 750 ms |
 | cost per query | $0.00 | — |
 | answers repaired by the output guardrail | 0 | — |
+| answered with providers | 36 / 60 | — |
+| asked for a location (no place in the query) | 24 / 60 | — |
+| named a place and still found nothing | **0** | — |
 
 Latency is the offline path. With the LLM escalation enabled, expect p95 in the
 hundreds of milliseconds on the ~58% of queries that escalate; the gate is set at
@@ -139,10 +142,13 @@ Four of the five have the correct answer at rank 2, which is why top-3 is 0.983.
   sense of how people phrase things, in English. Codes loaded from the full NUCC CSV
   carry no aliases at all, so they are findable by clinical name and not by everyday
   language — a real asymmetry, documented in `ingest/taxonomy.py`.
-- **24 of 60 routing queries return no providers.** That is the synthetic fixture
-  corpus, not the retriever: 172 invented records across 30 specialties cannot cover
-  every query. It inflates nothing — groundedness is measured only on answers that
-  returned results.
+- **24 of 60 routing queries return no providers, and that is correct.** Those
+  queries name no place at all ("looking for a dermatologist for adult acne"), so
+  the system asks which city or ZIP to search rather than guessing one. An earlier
+  version of this document blamed the fixture corpus for these, which was wrong —
+  the eval now reports `asked_for_location` and `no_match_in_corpus` separately, and
+  `no_match_in_corpus` is **0**. Groundedness is measured only on answers that
+  returned results either way.
 - **The offline embedder is lexical.** "depression therapist" against a corpus whose
   psychiatry entry reads "mental health behavioral" retrieves nothing useful without
   the alias layer carrying the vocabulary. With a real embedding model configured

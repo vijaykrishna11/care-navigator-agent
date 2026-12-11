@@ -111,15 +111,25 @@ class CareNavigator:
             span.attributes.update(results=len(hits), widened_to=widened_to)
 
         if not hits:
-            answer = AgentAnswer(
-                segments=[AnswerSegment(text=(
+            # Separate "nothing nearby" from "the database is empty". They look
+            # identical to a user and mean completely different things: the first
+            # is a coverage limit, the second means the service was never seeded
+            # and every query will fail the same way.
+            if self.store.count() == 0:
+                message = (
+                    "The provider database is empty, so no search can return anything. "
+                    "This is a setup problem rather than a result: run "
+                    "`python scripts/seed_db.py` to load the fixture corpus, or point "
+                    "DB_PATH at a database that has been seeded."
+                )
+            else:
+                message = (
                     f"I could not find any {query.specialties[0].display} providers within "
                     f"50 miles of {query.location.raw} in this directory. The directory does "
                     f"not cover every provider, so this is a gap in my data rather than a "
                     f"statement about what exists."
-                ))],
-                query=query,
-            )
+                )
+            answer = AgentAnswer(segments=[AnswerSegment(text=message)], query=query)
             trace.set(results=0)
             return PipelineResult(answer=answer, trace_record=trace.finish(), widened_to=widened_to)
 

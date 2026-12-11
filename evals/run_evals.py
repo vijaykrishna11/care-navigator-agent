@@ -204,7 +204,7 @@ def eval_end_to_end(navigator) -> tuple[list[MetricResult], dict]:
     rows = load("routing.jsonl")
     sink = CollectingSink()
     pairs: list[tuple[list[str], set[str]]] = []
-    answered = ungrounded = incomplete = 0
+    answered = ungrounded = needs_location = no_match = 0
 
     for row in rows:
         result = navigator.handle(row["query"], trace=Trace(sink=sink))
@@ -212,7 +212,16 @@ def eval_end_to_end(navigator) -> tuple[list[MetricResult], dict]:
         if answer.refused:
             continue
         if not answer.hits:
-            incomplete += 1
+            # These are different outcomes and were previously counted as one.
+            # A query with no place in it ("a dermatologist for adult acne")
+            # SHOULD come back asking where to search -- that is the system
+            # working. A query that names a place and still finds nothing is a
+            # coverage gap. Reporting them together made correct behaviour look
+            # like a 40% failure rate.
+            if answer.query is None or answer.query.location is None:
+                needs_location += 1
+            else:
+                no_match += 1
             continue
         answered += 1
         cited = [c.record_id for segment in answer.segments for c in segment.citations]
@@ -229,7 +238,8 @@ def eval_end_to_end(navigator) -> tuple[list[MetricResult], dict]:
     detail = {
         "n": len(rows),
         "answered": answered,
-        "no_results": incomplete,
+        "asked_for_location": needs_location,
+        "no_match_in_corpus": no_match,
         "ungrounded_answers": ungrounded,
         "latency_p50_ms": round(percentile(latencies, 50), 2),
         "latency_p95_ms": round(percentile(latencies, 95), 2),
@@ -291,7 +301,9 @@ def main() -> int:
         print("\nEND TO END")
         for m in metrics:
             print("  " + m.render())
-        print(f"  answered {detail['answered']}/{detail['n']}, no results {detail['no_results']}, "
+        print(f"  answered {detail['answered']}/{detail['n']}, "
+              f"asked for location {detail['asked_for_location']}, "
+              f"no match {detail['no_match_in_corpus']}, "
               f"p50 {detail['latency_p50_ms']}ms, cost/query ${detail['cost_per_query_usd']}")
 
     failed = [m for m in all_metrics if not m.passed]
