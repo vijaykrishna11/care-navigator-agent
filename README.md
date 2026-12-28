@@ -1,3 +1,6 @@
+<!-- Portfolio visual header: insert at top of README.md, above existing title. Keep existing content below. -->
+![Care Navigator Agent](docs/assets/banner.svg)
+
 # Care Navigator Agent
 
 Plain-language healthcare provider search. You type *"my 7 year old has a rash that won't go away, we're in Long Beach"* and it returns paediatric dermatologists near you — without ever telling you what the rash is.
