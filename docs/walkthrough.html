@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Care Navigator Agent — a garden path to the right door</title>
+<style>body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#fdf6ec;color:#1f2937}section{min-height:92vh;display:grid;place-items:center;padding:6vh 8vw;text-align:center;opacity:.15;transform:translateY(50px);transition:1s}section.on{opacity:1;transform:none}h1{font-size:clamp(36px,6.5vw,76px)}h2{font-size:clamp(28px,5vw,52px)}p{font-size:clamp(17px,2.3vw,24px);line-height:1.65;max-width:850px;color:#475569}img{width:min(1100px,94vw);border-radius:24px;box-shadow:0 30px 80px #d9c9a8}.gates{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:20px 0}.gate{background:#fff;border:3px solid #0d9488;color:#0f766e;border-radius:18px;padding:16px 20px;font-size:17px;cursor:pointer;font-family:inherit}.gate.open{background:#0d9488;color:#fff}#gateNote{font-size:clamp(18px,2.6vw,26px);color:#1f2937;min-height:3.2em}input[type=range]{width:min(720px,86vw);accent-color:#0d9488;height:34px}#score{font-size:clamp(44px,8vw,84px);color:#0d9488;font-weight:bold}button.cta{background:#f59e0b;border:0;border-radius:999px;padding:14px 26px;font-size:17px;cursor:pointer;font-family:inherit}</style>
+<section class="on"><div><h1>🌿 A garden path to the right door</h1><img src="assets/hero-illustration.png" alt="Watercolor clinic garden illustration"><p><em>Illustration, not a screenshot.</em> Scroll — someone is about to describe a worry in plain words.</p></div></section>
+<section><div><h2>“My 7 year old has a rash that won't go away…”</h2><img src="assets/scene.svg" alt="Animated garden path with guardrail gates and specialist cottages"><p>Inside that one sentence: a specialty, an age, a place. Care Navigator translates it — paediatric dermatologists near Long Beach — without ever saying what the rash is.</p></div></section>
+<section><div><h2>Tap each garden gate</h2><p>The gates are guardrails enforced in code, not promises in a prompt.</p>
+<div class="gates">
+<button class="gate" data-note="Gate 1 — input guardrail: emergencies are routed to the 911/988 path by rules, before any model sees the text.">🚪 Emergency gate</button>
+<button class="gate" data-note="Gate 2 — routing: everyday words are mapped onto ~870 NUCC specialty codes by a TF-IDF → BM25+dense → LLM cascade.">🧭 Routing gate</button>
+<button class="gate" data-note="Gate 3 — grounded search: a bounded tool loop over the SQLite provider store. No record, no recommendation.">🏡 Provider gate</button>
+<button class="gate" data-note="Gate 4 — output guardrail: every claim cites a returned record, and diagnosis language is refused. Refusal accuracy: 1.000.">📜 Citation gate</button>
+</div><p id="gateNote">Tap a gate to see what it stops — and what it lets through.</p></div></section>
+<section><div><h2>Drag the eval gates</h2><div id="score">0.917</div><p id="scoreName">Routing top-1 · 120 labelled queries · CI fails if these drop</p>
+<input id="slider" type="range" min="0" max="3" step="1" value="0"><p id="note"></p></div></section>
+<section><div><h2>The honest half</h2><p>A plain TF-IDF baseline (0.933) beats the hybrid retriever (0.917) — so both are kept, in a cascade. Seed data is 226 synthetic providers in 34 LA County ZIPs. It finds the right kind of doctor; it never diagnoses.</p><button class="cta" onclick="scrollTo({top:0,behavior:'smooth'})">Back to the garden entrance</button></div></section>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)),{threshold:.3});document.querySelectorAll('section').forEach(s=>io.observe(s));
+document.querySelectorAll('.gate').forEach(b=>b.onclick=()=>{document.querySelectorAll('.gate').forEach(x=>x.classList.remove('open'));b.classList.add('open');document.getElementById('gateNote').textContent=b.dataset.note});
+const G=[["0.917","Routing top-1","The right specialty, first guess, on 120 labelled queries."],
+["0.983","Routing top-3","The right specialty is in the top three almost always."],
+["1.000","Refusal accuracy","Advice and diagnosis requests are refused — every time in the eval set."],
+["1.000","Citation grounded","Every named provider comes from a returned record. No invented doctors."]];
+const slider=document.getElementById('slider');
+slider.oninput=()=>{const g=G[slider.value];document.getElementById('score').textContent=g[0];document.getElementById('scoreName').textContent=g[1]+' · 120 labelled queries · CI fails if these drop';document.getElementById('note').textContent=g[2]};slider.oninput();</script></html>

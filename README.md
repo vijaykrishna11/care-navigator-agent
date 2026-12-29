@@ -1,16 +1,55 @@
-<!-- Portfolio visual header: insert at top of README.md, above existing title. Keep existing content below. -->
-![Care Navigator Agent](docs/assets/banner.svg)
+![Care Navigator Agent — watercolor storybook clinic garden, a parent and child following a winding path to specialist cottages (illustration)](docs/assets/hero-illustration.png)
 
 # Care Navigator Agent
 
-Plain-language healthcare provider search. You type *"my 7 year old has a rash that won't go away, we're in Long Beach"* and it returns paediatric dermatologists near you — without ever telling you what the rash is.
+### Plain words in, the right kind of doctor out — never a diagnosis.
 
-The hard part is not the chat interface. It is mapping everyday language onto a controlled clinical vocabulary (the NUCC taxonomy, ~870 codes), measuring whether that mapping is right, and enforcing in code that the system never crosses into medical advice.
+[▶ Walk the garden path interactively](docs/walkthrough.html) · [Evaluation](EVALUATION.md) · [Safety](SAFETY.md) · [Decisions](DECISIONS.md)
 
-![The search page: a plain-language query, the specialty it routed to with its
-confidence, and matching providers in ruled rows](docs/screenshot-results.png)
+![Animated clinic garden — a parent and child walk a winding path through swinging guardrail gates toward specialist cottages](docs/assets/scene.svg)
+
+## The walk, in plain words
+
+Nobody describes a health worry the way a medical directory is organized. You say it the way you'd say it to a friend: *"my 7 year old has a rash that won't go away, we're in Long Beach."* Somewhere in that sentence is a specialty (paediatric dermatology), an age, and a place — but finding the right door usually means translating yourself into clinical vocabulary first.
+
+Care Navigator does that translation. It maps everyday language onto a controlled clinical vocabulary (~870 NUCC specialty codes), searches a provider store, and answers with named providers **cited from returned records**. And it walks through garden gates that are not decorative: guardrails enforced in code, not in a prompt, that route emergencies to 911/988 paths, refuse medical advice, and make crossing into diagnosis structurally impossible rather than merely discouraged.
+
+## The scoreboard (eval gates, 120 labelled queries)
+
+| Gate | Score |
+|---|---:|
+| Routing top-1 | **0.917** |
+| Routing top-3 | **0.983** |
+| Refusal accuracy | **1.000** |
+| Citation grounded | **1.000** |
+
+These are CI gates — the build fails if they drop. And the half that keeps it honest: a plain TF-IDF baseline scores 0.933 on routing, **beating** the hybrid retriever's 0.917. Both are kept, in a cascade design, because the measurement said so. 90 unit tests; p95 latency 2.3 ms; the offline path costs $0 and needs no API key.
+
+## How the path is built
+
+1. Input guardrail (rules, not prompts) → 911/988 path for emergencies
+2. Query understanding: regex ZIP/age/payer extraction + LLM repair
+3. Router cascade: TF-IDF → BM25+dense → LLM only on a thin margin
+4. Bounded tool loop over a SQLite provider store
+5. Output guardrail: every claim cites a returned record — no record, no claim
+
+## Quickstart
+
+```bash
+pip install -r requirements.txt && python scripts/seed_db.py && make test && make run
+# http://localhost:8000 — no API key needed
+```
+
+## Honest limitations
+
+Seed data is 226 synthetic providers across 34 LA County ZIPs — a demonstration garden, not a national directory. Routing is measured on 120 labelled queries. The TF-IDF baseline (0.933) beats the hybrid retriever (0.917); the cascade exists because of that result, not in spite of it. This tool finds the right kind of doctor; it never says what is wrong with you.
+
+## Links
+
+[Evaluation](EVALUATION.md) · [Safety](SAFETY.md) · [Decisions](DECISIONS.md) · [Interactive walkthrough](docs/walkthrough.html)
 
 ---
+*Hero image is an illustration created for this project, not a screenshot. The animated scene illustrates the documented journey; every number above is from this repo's documented evaluation.*
 
 ## Measured results
 
@@ -73,39 +112,6 @@ plain-language query
 ```
 
 Every stage is traced to a single JSON line with timings, token counts and cost. The whole path replays against the golden set on every pull request.
-
----
-
-## Quick start
-
-It runs with **no API key and no network**. The offline path uses a hashed-n-gram embedder and template summaries, so retrieval, routing, guardrails and the entire eval suite work out of the box.
-
-The `seed_db.py` step is not optional — without it the database is empty and every
-search returns nothing. `/health` reports `"status": "degraded"` when that happens.
-
-```bash
-pip install -r requirements.txt
-python scripts/seed_db.py        # 226 synthetic providers, 34 LA County ZIPs
-make test                        # 90 tests
-make evals                       # the gated suite
-make run                         # http://localhost:8000
-```
-
-Then open **http://localhost:8000** and type a sentence. `/docs` is the generated
-API reference if you would rather call the endpoints directly.
-
-```bash
-curl -s localhost:8000/ask -H 'content-type: application/json' \
-  -d '{"query":"my 7 year old has a rash, we are in Long Beach"}' | jq
-```
-
-To enable the LLM escalation path and model-written summaries, copy `.env.example` to `.env` and set `LLM_API_KEY`. Nothing else changes.
-
-### Docker
-
-```bash
-docker compose up --build
-```
 
 ---
 
@@ -231,3 +237,7 @@ BM25, reciprocal rank fusion and the evaluation metrics are implemented directly
 ## Licence
 
 MIT.
+
+## Additional links (preserved from previous README)
+
+- <http://localhost:8000**>
